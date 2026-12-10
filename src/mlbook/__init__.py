@@ -10,5 +10,5 @@
 """
 from . import examples, flats, latency, modules
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __all__ = ["examples", "flats", "latency", "modules"]

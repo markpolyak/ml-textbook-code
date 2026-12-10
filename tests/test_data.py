@@ -36,3 +36,11 @@ def test_examples():
     assert examples.scores10()["y"].eq(1).sum() == 4
     texts, y = examples.spam6()
     assert len(texts) == len(y) == 6
+
+
+def test_modules_defect_rate():
+    base = modules.make(500, 0)
+    rare = modules.make(500, 0, defect_rate=0.05)
+    assert abs(rare["p"].mean() - 0.05) < 1e-6
+    assert (rare["lines"] == base["lines"]).all()      # признаки те же, меняется только доля ошибок
+    assert modules.load(500, 0, 0.05)["ошибка"].mean() < modules.load(500, 0)["ошибка"].mean()
