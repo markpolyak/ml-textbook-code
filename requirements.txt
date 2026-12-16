@@ -5,3 +5,6 @@ pandas==2.3.2
 scikit-learn==1.5.1
 matplotlib==3.10.8
 imbalanced-learn==0.12.3
+# PyTorch — с главы 3 книги 3; сборка для процессора (без CUDA, около 200 МБ вместо нескольких гигабайт)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.10.0
