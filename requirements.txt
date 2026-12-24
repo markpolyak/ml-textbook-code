@@ -8,3 +8,4 @@ imbalanced-learn==0.12.3
 # PyTorch — с главы 3 книги 3; сборка для процессора (без CUDA, около 200 МБ вместо нескольких гигабайт)
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.10.0
+torchvision==0.25.0
