@@ -1,6 +1,6 @@
 import numpy as np
 
-from mlbook import examples, flats, latency, modules, news
+from mlbook import examples, flats, latency, modules, news, pairs
 
 
 def test_reproducible():
@@ -52,3 +52,10 @@ def test_news():
     assert df["рубрика"].value_counts().to_dict() == {r: 2000 for r in news.RUBRICS}
     assert df["страница"].is_unique and df.notna().all().all()
     assert news.url(df.iloc[0]).startswith("https://ru.wikinews.org/")
+
+
+def test_pairs():
+    df = pairs.load()
+    assert list(df.columns) == ["русский", "английский", "номер_ru", "номер_en", "автор_ru", "автор_en"]
+    assert len(df) == 80_000 and (df != "").all().all()
+    assert df["русский"].is_unique and df["английский"].is_unique

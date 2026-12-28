@@ -5,12 +5,14 @@
     modules  — модули программы (найдут ли ошибку), гл. 1, 7, 8;
     latency  — время отклика сервиса от нагрузки, гл. 3, 5;
     news     — корпус новостей на русском языке, книга 3, гл. 6–8;
+    pairs    — пары предложений «русский — английский», книга 3, гл. 7;
     examples — маленькие таблицы из текста, посчитанные в главах вручную.
 
-Все данные, кроме news, синтетические и воспроизводимые: одинаковый seed — одинаковая
-выборка. Корпус news — настоящие тексты под лицензией CC BY 4.0 (data/NEWS.md).
+Все данные, кроме news и pairs, синтетические и воспроизводимые: одинаковый seed — одинаковая
+выборка. Корпус news — настоящие тексты под лицензией CC BY 4.0 (data/NEWS.md),
+пары pairs — предложения Tatoeba под лицензией CC BY 2.0 FR (data/PAIRS.md).
 """
-from . import examples, flats, latency, modules, news
+from . import examples, flats, latency, modules, news, pairs
 
 __version__ = "0.3.0"
-__all__ = ["examples", "flats", "latency", "modules", "news"]
+__all__ = ["examples", "flats", "latency", "modules", "news", "pairs"]

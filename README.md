@@ -34,6 +34,7 @@
 | `mlbook.modules` | модули программы: строк кода, сложность, изменений за месяц, тесты; найдут ли ошибку | 1, 7, 8 |
 | `mlbook.latency` | время отклика сервиса от нагрузки (квадратичная зависимость с шумом) | 3, 5 |
 | `mlbook.news` | 8000 новостей на русском языке, рубрики: спорт, экономика, культура, технологии ([источник и лицензия](src/mlbook/data/NEWS.md)) | книга 3, 6–8 |
+| `mlbook.pairs` | 80 000 пар коротких предложений «русский — английский» ([источник и лицензия](src/mlbook/data/PAIRS.md)) | книга 3, 7 |
 | `mlbook.examples` | маленькие таблицы из текста глав | 1, 2, 8, 9 |
 
 ```python
@@ -63,5 +64,7 @@ jupyter lab book1/
 
 Код и синтетические данные — [MIT](LICENSE). Корпус новостей `src/mlbook/data/news.csv.gz` —
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ru), источник — NEWSru.com через
-русские Викиновости ([подробности](src/mlbook/data/NEWS.md)). Текст книг на [сайте](https://ml.markpolyak.ru/) распространяется
+русские Викиновости ([подробности](src/mlbook/data/NEWS.md)). Пары предложений
+`src/mlbook/data/pairs.csv.gz` — [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/), источник — Tatoeba
+([подробности](src/mlbook/data/PAIRS.md)). Текст книг на [сайте](https://ml.markpolyak.ru/) распространяется
 по другой лицензии — [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ru).
