@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mlbook"
-version = "0.2.0"
+version = "0.3.0"
 description = "Данные и код к учебным пособиям по машинному обучению"
 authors = [{ name = "Mark Polyak" }]
-license = { text = "MIT" }
+license = { text = "MIT; корпус новостей — CC BY 4.0" }
 requires-python = ">=3.10"
 dependencies = ["numpy", "pandas"]
 
@@ -17,6 +17,9 @@ Source = "https://github.com/markpolyak/ml-textbook-code"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+mlbook = ["data/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

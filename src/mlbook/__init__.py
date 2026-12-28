@@ -4,11 +4,13 @@
     flats    — квартиры (регрессия цены), гл. 2, 4, 6;
     modules  — модули программы (найдут ли ошибку), гл. 1, 7, 8;
     latency  — время отклика сервиса от нагрузки, гл. 3, 5;
+    news     — корпус новостей на русском языке, книга 3, гл. 6–8;
     examples — маленькие таблицы из текста, посчитанные в главах вручную.
 
-Все данные синтетические и воспроизводимые: одинаковый seed — одинаковая выборка.
+Все данные, кроме news, синтетические и воспроизводимые: одинаковый seed — одинаковая
+выборка. Корпус news — настоящие тексты под лицензией CC BY 4.0 (data/NEWS.md).
 """
-from . import examples, flats, latency, modules
+from . import examples, flats, latency, modules, news
 
-__version__ = "0.2.0"
-__all__ = ["examples", "flats", "latency", "modules"]
+__version__ = "0.3.0"
+__all__ = ["examples", "flats", "latency", "modules", "news"]

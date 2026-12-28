@@ -1,6 +1,6 @@
 import numpy as np
 
-from mlbook import examples, flats, latency, modules
+from mlbook import examples, flats, latency, modules, news
 
 
 def test_reproducible():
@@ -44,3 +44,11 @@ def test_modules_defect_rate():
     assert abs(rare["p"].mean() - 0.05) < 1e-6
     assert (rare["lines"] == base["lines"]).all()      # признаки те же, меняется только доля ошибок
     assert modules.load(500, 0, 0.05)["ошибка"].mean() < modules.load(500, 0)["ошибка"].mean()
+
+
+def test_news():
+    df = news.load()
+    assert list(df.columns) == ["рубрика", "заголовок", "текст", "страница", "версия"]
+    assert df["рубрика"].value_counts().to_dict() == {r: 2000 for r in news.RUBRICS}
+    assert df["страница"].is_unique and df.notna().all().all()
+    assert news.url(df.iloc[0]).startswith("https://ru.wikinews.org/")
