@@ -43,7 +43,7 @@ def run(path):
     paths = os.environ.get("PYTHONPATH", "").split(os.pathsep)
     if str(ROOT / "src") not in paths:
         os.environ["PYTHONPATH"] = os.pathsep.join(p for p in [str(ROOT / "src"), *paths] if p)
-    NotebookClient(nb, timeout=1800, kernel_name="python3",
+    NotebookClient(nb, timeout=7200, kernel_name="python3",
                    resources={"metadata": {"path": str(path.parent)}}).execute()
 
 
