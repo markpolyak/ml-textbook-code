@@ -32,6 +32,16 @@ FAST = {
          "corpus[:20000], corpus[76000:76500], corpus[78000:78200]"),
         ("def fit_mt(epochs=15,", "def fit_mt(epochs=1,"),
     ],
+    "ch08_attention.ipynb": [
+        ("corpus[:76000], corpus[76000:78000], corpus[78000:]",
+         "corpus[:20000], corpus[76000:76500], corpus[78000:78200]"),
+        ("def fit_mt(model, epochs=15,", "def fit_mt(model, epochs=1,"),
+        ("for _ in range(1000):\n            w, y = order_data(64)", "for _ in range(20):\n            w, y = order_data(64)"),
+        ('stream(d["текст"]) for d in', 'stream(d["текст"][:400]) for d in'),
+        ("lr=0.006, epochs=6)", "lr=0.006, epochs=1)"),
+        ("seed, steps=600)", "seed, steps=20)"),
+        ("test.data[:2000], np.array(test.targets[:2000])", "test.data[:100], np.array(test.targets[:100])"),
+    ],
 }
 
 

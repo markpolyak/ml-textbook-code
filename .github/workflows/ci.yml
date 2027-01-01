@@ -40,6 +40,7 @@ jobs:
           - book3/ch05_cv.ipynb
           - book3/ch06_text.ipynb
           - book3/ch07_rnn.ipynb
+          - book3/ch08_attention.ipynb
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -49,13 +50,13 @@ jobs:
           cache-dependency-path: requirements*.txt
       - run: pip install -r requirements-dev.txt
       - name: Кэш MNIST
-        if: contains(matrix.files, 'book3/ch0') && !contains(matrix.files, 'ch06') && !contains(matrix.files, 'ch07')
+        if: contains(matrix.files, 'book3/ch0') && !contains(matrix.files, 'ch06') && !contains(matrix.files, 'ch07') && !contains(matrix.files, 'ch08')
         uses: actions/cache@v4
         with:
           path: ~/scikit_learn_data/openml
           key: mnist-784-v1
       - name: Загрузка MNIST
-        if: contains(matrix.files, 'book3/ch0') && !contains(matrix.files, 'ch06') && !contains(matrix.files, 'ch07')
+        if: contains(matrix.files, 'book3/ch0') && !contains(matrix.files, 'ch06') && !contains(matrix.files, 'ch07') && !contains(matrix.files, 'ch08')
         run: python tools/fetch_data.py
       - name: Ноутбуки выполняются
         # при push и в запросах на слияние долгое обучение сокращено: таблица FAST в tools/notebooks.py
