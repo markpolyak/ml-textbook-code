@@ -6,7 +6,7 @@ on:
   pull_request:
   schedule:
     - cron: "0 3 1 * *"   # раз в месяц: не сломалось ли что-то вне репозитория
-  workflow_dispatch:
+  workflow_dispatch:       # ежемесячно и вручную ноутбуки выполняются полностью (глава 7 книги 3 — около 3 ч)
 
 jobs:
   tests:
@@ -58,4 +58,5 @@ jobs:
         if: contains(matrix.files, 'book3/ch0') && !contains(matrix.files, 'ch06') && !contains(matrix.files, 'ch07')
         run: python tools/fetch_data.py
       - name: Ноутбуки выполняются
-        run: python tools/notebooks.py run ${{ matrix.files }}
+        # при push и в запросах на слияние долгое обучение сокращено: таблица FAST в tools/notebooks.py
+        run: python tools/notebooks.py run ${{ (github.event_name == 'push' || github.event_name == 'pull_request') && '--fast' || '' }} ${{ matrix.files }}
